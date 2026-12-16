@@ -273,7 +273,7 @@ def render_doc(site: Site, env: Environment, doc: dict) -> str:
 
     # Body: Jinja first (pages only; collection items are plain Markdown), then Markdown.
     body = doc["raw"]
-    if "{%" in body or "{{" in body:
+    if not doc.get("collection") and ("{%" in body or "{{" in body):
         body = env.from_string(body).render(**ctx)
     if doc["is_markdown"]:
         if doc.get("toc"):

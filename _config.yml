@@ -6,7 +6,7 @@ masthead_title: "About Me"
 title_separator: "-"
 name: "Ilya Popov"
 description: "personal description"
-url: https://ilypopv.github.io  # base hostname + protocol, no trailing slash
+url: https://ilypopv.uk          # base hostname + protocol, no trailing slash
 baseurl: ""                      # subpath, e.g. "/blog"
 timezone: Europe/Belgrade        # used for dates derived from file names
 
