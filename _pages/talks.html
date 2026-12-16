@@ -5,12 +5,6 @@ permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
-
 <div class="admonition note">
   <p class="admonition-title">Note</p>
   <p>
@@ -21,7 +15,7 @@ author_profile: true
 </div>
 
 
-{% for post in site.talks reversed %}
-  {% assign is_last = forloop.last %}
-  {% include archive-single-talk.html is_last=is_last %}
+{% from "archive_item.html" import talk_item %}
+{% for post in site.talks|reverse %}
+  {{ talk_item(post, loop.last) }}
 {% endfor %}

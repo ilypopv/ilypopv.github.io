@@ -1,0 +1,29 @@
+<!-- begin SEO -->
+<title>{{ seo_title or site.title }}</title>
+
+<meta property="og:locale" content="{{ site.locale or 'en' }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ (page.title or site.title) | plain }}">
+
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:url" content="{{ canonical_url }}">
+
+{% if page.excerpt is defined and page.excerpt is not none %}
+  <meta property="og:description" content="{{ (page.description if page.description else page.excerpt_text) | plain }}">
+{% endif %}
+
+{% if page.date %}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.date | xmlschema }}">
+{% endif %}
+
+<script type="application/ld+json">
+  {
+    "@context" : "http://schema.org",
+    "@type" : "{{ site.social.type or 'Person' }}",
+    "name" : "{{ site.social.name or site.name }}",
+    "url" : {{ seo_url | tojson }},
+    "sameAs" : {{ site.social.links | tojson }}
+  }
+</script>
+<!-- end SEO -->

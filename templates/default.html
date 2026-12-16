@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ site.locale[:2] }}" class="no-js">
+  <head>
+    {% include "head.html" %}
+    {% include "head_custom.html" %}
+    <!-- Primary Meta Tags -->
+    <title>About Me - Homepage of Ilya Popov</title>
+    <meta name="title" content="About Me - Homepage of Ilya Popov" />
+    <meta name="description" content="" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ site.url }}/" />
+    <meta property="og:title" content="About Me - Ilya Popov" />
+    <meta property="og:description" content="" />
+    <meta property="og:image" content="{{ site.url }}/images/preview_master.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="{{ site.url }}/" />
+    <meta property="twitter:title" content="About Me - Ilya Popov" />
+    <meta property="twitter:description" content="" />
+    <meta property="twitter:image" content="{{ site.url }}/images/preview_master.png" />
+
+    <!-- Meta Tags Generated with https://metatags.io -->
+  </head>
+
+  <body>
+
+    {% include "browser_upgrade.html" %}
+    {% include "masthead.html" %}
+
+    {% block content %}{% endblock %}
+
+    <div class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+        <!-- <a href="/sitemap/">Sitemap</a> -->
+        <!-- end custom footer snippets -->
+        <div class="page__footer-copyright">&copy; {{ site.time.year }} {{ site.name or site.title }}. <a href="https://github.com/ilypopv/ilypopv.github.io">Source on GitHub</a>.</div>
+      </footer>
+    </div>
+
+    {% include "scripts.html" %}
+
+  </body>
+</html>

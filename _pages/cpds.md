@@ -49,7 +49,8 @@ cpds:
 ---
 
 ## English 🇬🇧
-{% include archive-certificates-grid.html items=page.cpds.en %}
+{% from "certificates_grid.html" import certificates_grid %}
+{{ certificates_grid(page.cpds.en) }}
 
 ## Russian 🇷🇺
-{% include archive-certificates-grid.html items=page.cpds.ru %}
+{{ certificates_grid(page.cpds.ru) }}

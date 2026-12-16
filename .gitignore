@@ -221,3 +221,6 @@ local-*
 local_*
 packaged-dev-*.yaml
 command
+# python generator output
+_site/
+node_modules/

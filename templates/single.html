@@ -1,0 +1,68 @@
+{% extends "default.html" %}
+{% block content %}
+<div id="main" role="main">
+  {% include "sidebar.html" %}
+
+  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="headline" content="{{ page.title | plain }}">
+    {% if page.excerpt is defined and page.excerpt is not none %}<meta itemprop="description" content="{{ page.excerpt_text | plain }}">{% endif %}
+    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date('%B %d, %Y') }}">{% endif %}
+    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date('%B %d, %Y') }}">{% endif %}
+
+    <div class="page__inner-wrap">
+        <header>
+          <h1 class="page__title" itemprop="headline">{{ page.title | markdownify | replace("<p>", "") | replace("</p>", "") }}</h1>
+        {% if page.modified %}
+          <p class="page__date"><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> <time datetime="{{ page.modified | date('%Y-%m-%d') }}">{{ page.modified | date('%B %d, %Y') }}</time></p>
+        {% endif %}
+
+        {% if page.collection == 'teaching' %}
+          {% if page.type or (page.from and page.to) or page.location %}
+            <p class="page__meta" style="margin-top: 0; margin-bottom: 0;">
+              {% if page.type %}
+                <i class="fa fa-info-circle" aria-hidden="true"></i> {{ page.type }}
+                &nbsp;&nbsp;
+              {% endif %}
+              {% if (page.from and page.to) or page.location %}
+                <i class="fa fa-calendar-alt" aria-hidden="true"></i>
+                {% if page.from == page.to %}
+                  {{ page.from | date('%B %d, %Y') }}
+                {% else %}
+                  {{ page.from | date('%B %d, %Y') }} – {{ page.to | date('%B %d, %Y') }}
+                {% endif %}
+              {% endif %}
+            </p>
+          {% endif %}
+          {% if page.venue or page.location %}
+            <p class="page__meta" style="margin-top: 0; margin-bottom: 1em;">
+              {% if page.venue %}
+                <i class="fa fa-briefcase" aria-hidden="true"></i> {{ page.venue }}
+              {% endif %}
+              {% if page.venue and page.location %}
+                &nbsp;&nbsp;
+              {% endif %}
+              {% if page.location %}
+                <i class="fa fa-map-pin" aria-hidden="true"></i> {{ page.location }}
+              {% endif %}
+            </p>
+          {% endif %}
+        {% elif page.venue and page.date %}
+          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | date('%Y') }} </p>
+        {% elif page.date %}
+          <p class="page__date"><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> <time datetime="{{ page.date | xmlschema }}">{{ page.date | date('%B %d, %Y') }}</time></p>
+        {% endif %}
+
+        </header>
+
+      <section class="page__content" itemprop="text">
+        {{ page.toc_html }}{{ content }}
+      </section>
+
+      <footer class="page__meta">
+      </footer>
+
+      {% include "pagination.html" %}
+    </div>
+  </article>
+</div>
+{% endblock %}

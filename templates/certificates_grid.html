@@ -1,0 +1,9 @@
+{%- macro certificates_grid(items) -%}
+<div class="certificates">
+{%- for cert in items %}
+  <a class="certificate" href="{{ cert.pdf }}" title="{{ cert.title }}" target="_blank" rel="noopener">
+    <img src="{{ cert.png }}" alt="{{ cert.title }}" loading="lazy" />
+  </a>
+{%- endfor %}
+</div>
+{%- endmacro -%}

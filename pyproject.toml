@@ -1,0 +1,47 @@
+[project]
+name = "ilypopv-site"
+version = "0.0.0"
+description = "Static site generator for ilypopv.uk"
+requires-python = ">=3.9"
+dependencies = [
+    "jinja2>=3.1,<4",
+    "pyyaml>=6,<7",
+    "markdown-it-py>=3,<4",
+    "mdit-py-plugins>=0.4,<1",
+    "libsass>=0.23,<1",
+]
+
+[project.scripts]
+serve = "build:cli"  # `serve` in an activated environment == `uv run build.py`
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["build"]  # build.py is the whole "package"; templates and content are read from the repo root
+
+[dependency-groups]
+dev = ["ruff>=0.17.7", "ty>=1.4.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["node_modules", "_site"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # bugbear
+    "UP",  # pyupgrade
+    "SIM", # simplify
+    "C4",  # comprehensions
+    "PTH", # prefer pathlib
+    "D",   # pydocstyle
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

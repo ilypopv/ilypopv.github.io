@@ -1,0 +1,35 @@
+{% extends "default.html" %}
+{% block content %}
+<div id="main" role="main">
+  {% include "sidebar.html" %}
+
+  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="headline" content="{{ page.title | plain }}">
+    {% if page.excerpt is defined and page.excerpt is not none %}<meta itemprop="description" content="{{ page.excerpt_text | plain }}">{% endif %}
+    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date('%B %d, %Y') }}">{% endif %}
+    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date('%B %d, %Y') }}">{% endif %}
+
+    <div class="page__inner-wrap">
+        <header>
+          <h1 class="page__title" itemprop="headline">{{ page.title | markdownify | replace("<p>", "") | replace("</p>", "") }}</h1>
+        {% if page.modified %}
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.modified | date('%Y-%m-%d') }}">{{ page.modified | date('%B %d, %Y') }}</time></p>
+        {% elif page.date %}
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | xmlschema }}">{{ page.date | date('%B %d, %Y') }}</time></p>
+        {% endif %}
+        {% if page.talk_type %}<p>{{ page.talk_type }} at {{ page.venue }},  {{ page.location }} {% endif %}
+
+        </header>
+
+      <section class="page__content" itemprop="text">
+        {{ page.toc_html }}{{ content }}
+      </section>
+
+      <footer class="page__meta">
+      </footer>
+
+      {% include "pagination.html" %}
+    </div>
+  </article>
+</div>
+{% endblock %}
