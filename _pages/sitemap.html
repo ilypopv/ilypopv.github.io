@@ -1,0 +1,21 @@
+---
+layout: archive
+title: "Sitemap"
+permalink: /sitemap/
+author_profile: true
+---
+
+{% from "archive_item.html" import archive_item %}
+<p>A list of all the pages found on the site. For you robots out there is an <a href="{{ base_path }}/sitemap.xml">XML version</a> available for digesting as well.</p>
+
+<h2>Pages</h2>
+{% for post in site.pages %}
+  {{ archive_item(post) }}
+{% endfor %}
+
+{% for name, docs in site.collections_by_name.items() %}
+<h2>{{ name }}</h2>
+{% for post in docs %}
+  {{ archive_item(post) }}
+{% endfor %}
+{% endfor %}

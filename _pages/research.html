@@ -15,11 +15,10 @@ author_profile: true
   </p>
 </div>
 
-{% include base_path %}
 
 
 
+{% from "archive_item.html" import archive_item %}
 {% for post in site.research %}
-  {% assign is_last = forloop.last %}
-  {% include archive-single.html is_last=is_last %}
+  {{ archive_item(post, loop.last) }}
 {% endfor %}

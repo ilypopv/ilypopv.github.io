@@ -13,7 +13,7 @@
    theme retheme with no per-site edit. This file is the only place the
    actual values live.
 
-   The light block interpolates the *-lit variables (`\#{...}`), so Sass emits
+   The light block interpolates the *-lit variables (via Sass interpolation), so Sass emits
    exactly the same hex it emits today -> light mode is unchanged.
 
    Adding a colour? Add a token here. Do NOT reintroduce a literal into a

@@ -1,0 +1,19 @@
+<script src="{{ base_path }}/assets/js/main.min.js"></script>
+<script>
+  document.querySelectorAll('a i[class*="fa"]').forEach(function(i) {
+    i.setAttribute('aria-hidden', 'true');
+  });
+</script>
+<script src="/assets/js/scrollbar-stabilize.js"></script>
+<script src="/assets/js/cv-fit-viewport.js"></script>
+<script src="/assets/js/theme-toggle.js"></script>
+
+{% if production and site.analytics.provider == "google-analytics-4" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.analytics.google.tracking_id }}');
+</script>
+{% endif %}

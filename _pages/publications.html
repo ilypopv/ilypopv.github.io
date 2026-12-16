@@ -14,14 +14,13 @@ author_profile: true
   <div class="admonition note">
   <p class="admonition-title">Note</p>
   <p>
-    You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>
+    You can also find my articles on <a href="{{ site.author.googlescholar }}">my Google Scholar profile</a>
   </p>
 </div>
 {% endif %}
 
-{% include base_path %}
 
-{% for post in site.publications reversed %}
-  {% assign is_last = forloop.last %}
-  {% include archive-single.html is_last=is_last %}
+{% from "archive_item.html" import archive_item %}
+{% for post in site.publications|reverse %}
+  {{ archive_item(post, loop.last) }}
 {% endfor %}
