@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Static site generator for ilypopv.uk (replaces Jekyll).
 
-    python build.py              # build into _site/
-    python build.py --production # same, plus analytics (what CI runs)
-    python build.py serve        # build, serve on :4000, rebuild on change
+    uv run build.py              # build, serve on http://127.0.0.1:4000, rebuild on change
+    uv run build.py build        # build into _site/ and exit
+    uv run build.py --production # same, plus analytics (what CI runs)
+    uv run build.py --no-open    # serve without opening the browser
 
 Content model (unchanged from the Jekyll days):
   * _config.yml                       site config + collection/front-matter defaults
@@ -12,7 +13,7 @@ Content model (unchanged from the Jekyll days):
     _tools _teaching                  collections, one Markdown file per item
   * _data/*.yml                       navigation, ui text
   * templates/                        Jinja2 layouts and partials
-  * _sass/ + assets/css/main.scss     compiled with dart-sass (npm `sass`)
+  * _sass/ + assets/css/main.scss     compiled with libsass (PyPI `libsass`)
 """
 from __future__ import annotations
 
@@ -21,12 +22,13 @@ import html
 import json
 import re
 import shutil
-import subprocess
+import webbrowser
 import sys
 import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import sass
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, Undefined
 from markdown_it import MarkdownIt
@@ -317,21 +319,11 @@ def write(path: Path, text: str | bytes):
 
 
 def build_sass():
-    scss = (ROOT / "assets/css/main.scss").read_text()
-    scss = FRONT_RE.sub("", scss, count=1)
-    tmp = ROOT / "_site_main.tmp.scss"
-    tmp.write_text(scss)
-    sass_bin = ROOT / "node_modules/.bin/sass"
-    if not sass_bin.exists():
-        sys.exit("sass not found: run `npm install` first")
-    try:
-        subprocess.run(
-            [str(sass_bin), "--load-path=_sass", "--style=compressed", "--no-source-map", "--quiet-deps",
-             "--silence-deprecation=import,global-builtin,slash-div,color-functions,color-module-compat,if-function", str(tmp), str(OUT / "assets/css/main.css")],
-            cwd=ROOT, check=True,
-        )
-    finally:
-        tmp.unlink(missing_ok=True)
+    # libsass is the engine GitHub Pages used for this stylesheet, so the output
+    # matches the old build exactly. precision=10 matches jekyll-sass-converter.
+    scss = FRONT_RE.sub("", (ROOT / "assets/css/main.scss").read_text(), count=1)
+    css = sass.compile(string=scss, include_paths=[str(ROOT / "_sass")], output_style="compressed", precision=10)
+    write(OUT / "assets/css/main.css", css)
 
 
 STATIC_DIRS = ["files", "images", "assets"]
@@ -420,7 +412,7 @@ def build(production: bool = False):
     print(f"built {count} pages into {OUT.relative_to(ROOT)}/ in {time.time() - t0:.1f}s")
 
 
-def serve(port: int = 4000):
+def serve(port: int = 4000, open_browser: bool = True):
     import http.server
     import socketserver
     import threading
@@ -459,13 +451,18 @@ def serve(port: int = 4000):
 
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(("127.0.0.1", port), Handler) as httpd:
-        print(f"serving http://127.0.0.1:{port}/")
+        print(f"serving http://127.0.0.1:{port}/  (Ctrl+C to stop)")
+        if open_browser:
+            webbrowser.open(f"http://127.0.0.1:{port}/")
         httpd.serve_forever()
 
 
 if __name__ == "__main__":
-    args = sys.argv[1:]
-    if "serve" in args:
-        serve()
-    else:
+    args = set(sys.argv[1:])
+    if "build" in args or "--production" in args:
         build(production="--production" in args)
+    else:
+        try:
+            serve(open_browser="--no-open" not in args)
+        except KeyboardInterrupt:
+            print()

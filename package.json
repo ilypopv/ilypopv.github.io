@@ -28,7 +28,6 @@
   },
   "devDependencies": {
     "onchange": "^7.1.0",
-    "sass": "^1.109.0",
     "uglify-js": "^3.17.4"
   },
   "scripts": {

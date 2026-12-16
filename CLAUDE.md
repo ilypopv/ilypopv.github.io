@@ -9,7 +9,7 @@ A personal academic homepage served at **https://ilypopv.uk** (`CNAME`). It star
 built with Jekyll until the migration to a **custom Python generator** (`build.py`). The theme's HTML, CSS and
 JS were kept; only the build pipeline was replaced. There is no Ruby anywhere in the repo.
 
-Deployed by `.github/workflows/pages.yml`: every PR runs the full production build (the gate), a push to `main`
+Deployed by `.github/workflows/pages.yml` (uv + Python 3.12): every PR runs the full production build (the gate), a push to `main`
 builds and deploys via GitHub Pages "GitHub Actions" source. A broken template raises in `build.py` and fails
 the job, so it cannot reach production. **The repo's Pages setting must stay on "GitHub Actions"**; switching
 it back to "Deploy from a branch" serves the raw sources.
@@ -17,17 +17,20 @@ it back to "Deploy from a branch" serves the raw sources.
 ## Commands
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # first run
-npm install                          # dart-sass (+ jquery/uglify for the JS bundle)
-.venv/bin/python build.py            # build into _site/
-.venv/bin/python build.py --production   # same + analytics snippet (what CI runs)
-.venv/bin/python build.py serve      # build, serve on 127.0.0.1:4000, rebuild on change
-npm run build:js                     # only when touching assets/js (see footguns)
+uv sync                  # first run: creates .venv from pyproject.toml / uv.lock
+uv run build.py          # build, serve on http://127.0.0.1:4000, open the browser, rebuild on change
+uv run build.py --no-open    # same without opening the browser
+uv run build.py build    # build into _site/ and exit
+uv run build.py --production # build + analytics snippet (what CI runs)
+npm install && npm run build:js   # only when touching assets/js (see footguns)
 ```
 
+Python deps live in `pyproject.toml` (locked in `uv.lock`, committed). Node is needed *only* for the JS
+bundle, never for the site build.
+
 **There is no test suite and no linter.** Verification = build, then look at the page. To check a refactor is
-behaviour-preserving, build before and after and `diff -rq` the two `_site/` trees (only `feed.xml`'s
-`<updated>` timestamp should differ).
+behaviour-preserving, build before and after (same flags) and `diff -rq` the two `_site/` trees (only
+`feed.xml`'s `<updated>` timestamp should differ).
 
 ## How the build works (`build.py`, one file)
 
@@ -40,7 +43,7 @@ behaviour-preserving, build before and after and `diff -rq` the two `_site/` tre
    `{{` in a talk is literal), then **Markdown** (markdown-it-py, CommonMark + tables + smart quotes) for `.md`;
    `.html` pages skip Markdown. Result is wrapped by `templates/<layout>.html` (`single`, `archive`, `talk`),
    all extending `default.html`.
-4. Sass is compiled with `node_modules/.bin/sass` (Dart Sass) from `assets/css/main.scss`; static dirs
+4. Sass is compiled in-process by `libsass` (PyPI) from `assets/css/main.scss`; static dirs
    (`files/ images/ assets/`) plus `favicon.ico`/`CNAME` are copied; `sitemap.xml`, `robots.txt`, an empty
    Atom `feed.xml`, and `redirect_from` stubs are generated.
 
@@ -103,14 +106,14 @@ Assets: PDFs under `files/<Category>/`, per-item images `images/<collection>/<sl
 - **`assets/js/main.min.js` is a hand-built artifact committed to git.** `build.py` copies it verbatim and
   excludes `assets/js/_main.js` and `assets/js/plugins/`. Editing either has *no effect* until you run
   `npm run build:js` and commit the regenerated bundle.
-- **Dart Sass differs from the old Ruby Sass in ±1/255 on some computed colors** (mix/lighten rounding) and
-  prints some colors as `rgb(%)`. Visually identical. The `@import`-based SCSS still compiles, but
-  `build_sass()` silences the Dart Sass 3.0 deprecation warnings (`@import`, global built-ins, `/` division);
-  migrating to `@use` is future work. In `/* */` comments, **never write an interpolation sequence**: Dart
-  Sass evaluates it even when escaped (this once broke `_theme.scss`).
+- **Sass is libsass, deliberately.** It is the engine GitHub Pages used for this stylesheet, so the CSS is
+  semantically identical to the old build (checked rule by rule). It is deprecated upstream and has no `@use`;
+  `@import` keeps working. `build_sass()` passes `precision=10` to match the old number formatting. Switching
+  to Dart Sass later means silencing/fixing `@import` deprecations and mixed-decls changes, and note that the
+  PyPI `dart-sass` wheel ships non-executable binaries and does not work.
 - **Analytics only in `--production` builds** (CI passes it). Missing GA4 locally is expected.
 - **No HTML minification** (Jekyll's `compress.html` is gone). Output is larger on disk; GitHub gzips it.
-- `_site/`, `.venv/`, `node_modules/` are git-ignored; `package-lock.json` is committed (CI uses `npm ci`).
+- `_site/`, `.venv/`, `node_modules/` are git-ignored; `uv.lock` is committed and CI runs `uv sync --locked`.
 
 ## Styles
 
