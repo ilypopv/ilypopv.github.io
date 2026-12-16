@@ -9,7 +9,7 @@ resolution-markers = [
 [[package]]
 name = "ilypopv-site"
 version = "0.0.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "jinja2" },
     { name = "libsass" },

@@ -19,13 +19,15 @@ it back to "Deploy from a branch" serves the raw sources.
 ```bash
 uv sync                  # first run: creates .venv from pyproject.toml / uv.lock
 uv run build.py          # build, serve on http://127.0.0.1:4000, open the browser, rebuild on change
+serve                    # same, as a console script, once the env is active (`source .venv/bin/activate`)
 uv run build.py --no-open    # same without opening the browser
 uv run build.py build    # build into _site/ and exit
 uv run build.py --production # build + analytics snippet (what CI runs)
 npm install && npm run build:js   # only when touching assets/js (see footguns)
 ```
 
-Python deps live in `pyproject.toml` (locked in `uv.lock`, committed). Node is needed *only* for the JS
+`serve` is `[project.scripts]` in `pyproject.toml` (`build:cli`); the project installs itself editable into `.venv`
+via setuptools (`py-modules = ["build"]`), so edits to `build.py` apply immediately. Python deps live in `pyproject.toml` (locked in `uv.lock`, committed). Node is needed *only* for the JS
 bundle, never for the site build.
 
 ```bash

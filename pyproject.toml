@@ -11,8 +11,15 @@ dependencies = [
     "libsass>=0.23,<1",
 ]
 
-[tool.uv]
-package = false # a script project, not an installable package
+[project.scripts]
+serve = "build:cli"  # `serve` in an activated environment == `uv run build.py`
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["build"]  # build.py is the whole "package"; templates and content are read from the repo root
 
 [dependency-groups]
 dev = ["ruff>=0.17.7", "ty>=1.4.0"]

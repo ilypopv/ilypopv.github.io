@@ -738,5 +738,10 @@ def main(argv: list[str]) -> None:
         print()
 
 
-if __name__ == "__main__":
+def cli() -> None:
+    """Console-script entry point (the ``serve`` command in an activated environment)."""
     main(sys.argv[1:])
+
+
+if __name__ == "__main__":
+    cli()
