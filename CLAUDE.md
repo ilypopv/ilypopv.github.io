@@ -33,7 +33,7 @@ uv run ruff check . && uv run ruff format --check .   # lint + format (Google-st
 uv run ty check                                       # type check
 ```
 
-**There is no test suite** and CI does not run ruff/ty; run them before committing changes to `build.py`.
+**There is no test suite.** CI runs ruff and ty in a `lint` job; deploy needs both `lint` and `build` to pass, so a lint failure blocks the release.
 Verification of a site change = build, then look at the page. To check a refactor is
 behaviour-preserving, build before and after (same flags) and `diff -rq` the two `_site/` trees (only
 `feed.xml`'s `<updated>` timestamp should differ).
