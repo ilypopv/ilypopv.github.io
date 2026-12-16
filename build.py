@@ -176,6 +176,10 @@ class Site:
         self.production = production
         self.tz = self.cfg.tz
         conf = self.cfg.data
+        if not production:
+            # Dev builds are self-contained: every URL is root-relative, so the
+            # local server never reaches out to the live site for CSS/JS.
+            conf["url"] = ""
         self.defaults = conf.get("defaults", [])
         self.base_path = (conf.get("url") or "") + (conf.get("baseurl") or "")
         self.collections: dict[str, list[dict]] = {}

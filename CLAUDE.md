@@ -111,7 +111,9 @@ Assets: PDFs under `files/<Category>/`, per-item images `images/<collection>/<sl
   `@import` keeps working. `build_sass()` passes `precision=10` to match the old number formatting. Switching
   to Dart Sass later means silencing/fixing `@import` deprecations and mixed-decls changes, and note that the
   PyPI `dart-sass` wheel ships non-executable binaries and does not work.
-- **Analytics only in `--production` builds** (CI passes it). Missing GA4 locally is expected.
+- **Only `--production` output is deployable.** Without the flag, `url` is blanked so every link is
+  root-relative (self-contained for localhost) and the analytics snippet is omitted; canonical/og/sitemap/feed
+  URLs are then relative too. CI passes `--production`. Missing GA4 locally is expected.
 - **No HTML minification** (Jekyll's `compress.html` is gone). Output is larger on disk; GitHub gzips it.
 - `_site/`, `.venv/`, `node_modules/` are git-ignored; `uv.lock` is committed and CI runs `uv sync --locked`.
 
