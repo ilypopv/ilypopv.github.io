@@ -12,4 +12,29 @@ dependencies = [
 ]
 
 [tool.uv]
-package = false  # a script project, not an installable package
+package = false # a script project, not an installable package
+
+[dependency-groups]
+dev = ["ruff>=0.17.7", "ty>=1.4.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["node_modules", "_site"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # bugbear
+    "UP",  # pyupgrade
+    "SIM", # simplify
+    "C4",  # comprehensions
+    "PTH", # prefer pathlib
+    "D",   # pydocstyle
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
