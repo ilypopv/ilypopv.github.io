@@ -2,8 +2,7 @@
   "name": "Ilya Popov",
   "short_name": "Ilya Popov",
   "icons": [
-    { "src": "/images/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/images/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/images/favicon/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ],
   "start_url": "/",
   "display": "browser"

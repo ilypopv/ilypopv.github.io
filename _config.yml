@@ -12,7 +12,7 @@ timezone: Europe/Belgrade        # used for dates derived from file names
 
 author:
   # Biographic information
-  avatar           : "ilia_popov_3.png"
+  avatar           : "ilypopv.png"
   name             : "Ilya Popov"
   pronouns         : # example: "she/her"  
   bio              : "Bioinformatician Researcher"
